@@ -55,6 +55,8 @@ export const skillCategories = [
     title: "Mobile Development",
     description: "Cross-platform mobile applications for iOS and Android.",
     skills: [
+      { name: "Flutter", level: "Mobile Framework" },
+      { name: "Dart", level: "Language" },
       { name: "React Native", level: "Mobile Framework" },
       { name: "Expo", level: "App Tooling" },
       { name: "Mobile UI Design", level: "Interface" },

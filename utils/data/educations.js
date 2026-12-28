@@ -3,7 +3,7 @@ export const educations = [
     id: 1,
     institution: "Bayero University Kano (BUK)",
     degree: "Bachelor of Science (B.Sc.) in Computer Science",
-    duration: "In View",
+    duration: "Expected 2027",
     location: "Kano, Nigeria",
     highlights: [
       "Core focus on algorithms, distributed computing, database systems, and software engineering principles.",
