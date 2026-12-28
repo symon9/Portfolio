@@ -173,7 +173,7 @@ export default function RootLayout({ children }) {
           <AmbientBackground />
           <ScrollProgress />
           <Navbar />
-          <main className="relative z-10 flex-grow">
+          <main className="relative z-10 flex-grow w-full overflow-x-clip">
             {children}
           </main>
           <Footer />

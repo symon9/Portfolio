@@ -31,14 +31,14 @@ export default function Footer() {
       />
 
       {/* Full-Bleed Monumental Interactive Dot-Matrix Wordmark — Desktop Only */}
-      <div className="hidden md:block relative w-full max-w-[1600px] mx-auto px-6 pt-16">
+      <div className="hidden md:block relative w-full max-w-[1680px] mx-auto px-6 lg:px-10 pt-16">
         <Reveal className="mb-12">
           <DotMatrixWordmark text="LET'S BUILD" />
         </Reveal>
       </div>
 
       {/* Dedicated Simple Minimal Mobile Footer (< md) */}
-      <div className="relative md:hidden max-w-7xl mx-auto px-4 py-8">
+      <div className="relative md:hidden max-w-[1480px] mx-auto px-4 py-8">
         <Reveal delay={60} className="space-y-5">
           {/* Identity & Status */}
           <div className="flex items-center justify-between gap-3">
@@ -117,7 +117,7 @@ export default function Footer() {
       </div>
 
       {/* Minimalist Desktop Footer Bar (md+) */}
-      <div className="relative hidden md:block max-w-7xl mx-auto px-6 lg:px-8 pb-10">
+      <div className="relative hidden md:block max-w-[1480px] mx-auto px-6 lg:px-10 xl:px-12 pb-10">
         <Reveal
           delay={60}
           className="pt-6 border-t border-slate-200/90 dark:border-white/[0.08] flex items-center justify-between gap-6"

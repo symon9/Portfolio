@@ -188,7 +188,7 @@ export default function Skills() {
         className="animate-ambient pointer-events-none absolute top-16 right-0 w-[340px] sm:w-[520px] h-[280px] rounded-full bg-gradient-to-bl from-indigo-500/10 via-cyan-500/8 to-transparent dark:from-indigo-500/14 dark:via-cyan-500/8 blur-[110px] -z-10"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Editorial Header + Live Search */}
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-6 sm:mb-8">
           <div className="max-w-2xl">
@@ -202,7 +202,7 @@ export default function Skills() {
               </span>
             </h2>
             <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2.5 sm:mt-3 leading-relaxed">
-              {totalSkills} technologies across {skillCategories.length} engineering domains—structured around what I ship in production.
+              {totalSkills} technologies across {skillCategories.length} engineering domains, structured around what I ship in production.
             </p>
           </div>
 
@@ -239,24 +239,22 @@ export default function Skills() {
         </Reveal>
 
         {/* Horizontal Snap-Scroll Domain Pill Bar with Color Dots */}
-        <div className="relative -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar pb-2 mb-6 sm:mb-8 snap-x snap-mandatory">
+        <div className="relative w-full max-w-full overflow-x-auto no-scrollbar pb-2 mb-6 sm:mb-8 snap-x snap-mandatory">
           <div className="inline-flex items-center gap-2 whitespace-nowrap">
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
-              className={`snap-start inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium border transition-all ${
-                selectedCategory === "all"
+              className={`snap-start inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium border transition-all ${selectedCategory === "all"
                   ? "bg-indigo-600 text-white border-indigo-600 font-semibold shadow-sm shadow-indigo-600/25"
                   : "bg-white dark:bg-[#111422] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-indigo-400/60 dark:hover:border-indigo-400/40 hover:text-slate-900 dark:hover:text-white"
-              }`}
+                }`}
             >
               <span>All Domains</span>
               <span
-                className={`font-mono text-[10px] ${
-                  selectedCategory === "all"
+                className={`font-mono text-[10px] ${selectedCategory === "all"
                     ? "text-indigo-100"
                     : "text-slate-400 dark:text-slate-500"
-                }`}
+                  }`}
               >
                 {totalSkills}
               </span>
@@ -270,24 +268,21 @@ export default function Skills() {
                   key={cat.title}
                   type="button"
                   onClick={() => setSelectedCategory(cat.title)}
-                  className={`snap-start inline-flex items-center gap-2 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium border transition-all ${
-                    isActive
+                  className={`snap-start inline-flex items-center gap-2 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium border transition-all ${isActive
                       ? "bg-indigo-600 text-white border-indigo-600 font-semibold shadow-sm shadow-indigo-600/25"
                       : "bg-white dark:bg-[#111422] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25 hover:text-slate-900 dark:hover:text-white"
-                  }`}
+                    }`}
                 >
                   <span
-                    className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                      isActive ? "bg-white" : meta?.accentDot || "bg-indigo-500"
-                    }`}
+                    className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${isActive ? "bg-white" : meta?.accentDot || "bg-indigo-500"
+                      }`}
                   />
                   <span>{meta?.short || cat.title}</span>
                   <span
-                    className={`font-mono text-[10px] ${
-                      isActive
+                    className={`font-mono text-[10px] ${isActive
                         ? "text-indigo-100"
                         : "text-slate-400 dark:text-slate-500"
-                    }`}
+                      }`}
                   >
                     {cat.skills.length}
                   </span>
@@ -399,9 +394,8 @@ export default function Skills() {
                         </span>
                         <FiChevronDown
                           size={16}
-                          className={`text-slate-400 transition-transform duration-200 ${
-                            isMobileOpen ? `rotate-180 ${meta.accentText}` : ""
-                          }`}
+                          className={`text-slate-400 transition-transform duration-200 ${isMobileOpen ? `rotate-180 ${meta.accentText}` : ""
+                            }`}
                         />
                       </div>
                     </button>
@@ -409,18 +403,16 @@ export default function Skills() {
 
                   {/* Right 8 Cols: Color-Accented Skill Micro-Tiles */}
                   <div
-                    className={`lg:col-span-8 grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5 ${
-                      isMobileOpen ? "grid" : "hidden lg:grid"
-                    }`}
+                    className={`lg:col-span-8 grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5 ${isMobileOpen ? "grid" : "hidden lg:grid"
+                      }`}
                   >
                     {category.skills.map((skill) => {
                       const isCore = CORE_LEVELS.has(skill.level);
                       return (
                         <div
                           key={skill.name}
-                          className={`hover-lift group rounded-xl bg-white dark:bg-[#111422] border border-slate-200/90 dark:border-white/[0.08] ${
-                            isCore ? `border-l-2 ${meta.coreBorder}` : ""
-                          } ${meta.hoverTile} px-3 py-2.5 sm:px-3.5 sm:py-3 shadow-sm dark:shadow-none flex flex-col justify-between`}
+                          className={`hover-lift group rounded-xl bg-white dark:bg-[#111422] border border-slate-200/90 dark:border-white/[0.08] ${isCore ? `border-l-2 ${meta.coreBorder}` : ""
+                            } ${meta.hoverTile} px-3 py-2.5 sm:px-3.5 sm:py-3 shadow-sm dark:shadow-none flex flex-col justify-between`}
                         >
                           <div className="flex items-start justify-between gap-2">
                             <span className="text-xs sm:text-[13px] font-semibold text-slate-900 dark:text-white leading-snug">
@@ -434,11 +426,10 @@ export default function Skills() {
                             )}
                           </div>
                           <span
-                            className={`block text-[10px] sm:text-[11px] font-mono mt-1.5 truncate ${
-                              isCore
+                            className={`block text-[10px] sm:text-[11px] font-mono mt-1.5 truncate ${isCore
                                 ? meta.accentText
                                 : "text-slate-500 dark:text-slate-400"
-                            }`}
+                              }`}
                           >
                             {skill.level}
                           </span>

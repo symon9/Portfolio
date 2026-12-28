@@ -125,7 +125,7 @@ export default function Experience() {
       id="experience"
       className="py-16 sm:py-20 md:py-28 relative border-t border-slate-200 dark:border-white/[0.06] overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Minimal Editorial Header */}
         <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div className="max-w-xl">

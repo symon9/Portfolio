@@ -25,9 +25,9 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="py-16 sm:py-20 md:py-28 relative border-t border-slate-200 dark:border-white/[0.06]"
+      className="py-16 sm:py-20 md:py-28 relative border-t border-slate-200 dark:border-white/[0.06] overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left 4 Cols: Minimalist Editorial Header */}
           <Reveal direction="right" className="lg:col-span-4">

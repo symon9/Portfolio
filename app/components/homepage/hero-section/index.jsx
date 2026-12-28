@@ -185,7 +185,7 @@ export default function HeroSection() {
         style={{ animationDelay: "-8s" }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Top Architectural Metadata Rail — single clean line on mobile */}
         <div
           className="animate-hero-enter flex items-center justify-between gap-3 pb-4 sm:pb-5 mb-7 sm:mb-10 md:mb-12 border-b border-slate-200/90 dark:border-white/[0.08] text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400"
@@ -250,7 +250,7 @@ export default function HeroSection() {
           >
             {/* Invisible layout-reservation ghost to prevent height jump while typing */}
             <span aria-hidden="true" className="invisible select-none pointer-events-none block">
-              <span className="inline-flex items-center gap-2.5 sm:gap-4">
+              <span className="inline-flex flex-wrap items-center gap-2.5 sm:gap-4">
                 <span>{HEADLINE_PART_1}</span>
                 <span className="inline-block w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full flex-shrink-0" />
               </span>
@@ -261,7 +261,7 @@ export default function HeroSection() {
 
             {/* Live animated typed headline + portrait entrance */}
             <span aria-hidden="true" className="absolute inset-0 block">
-              <span className="inline-flex items-center gap-2.5 sm:gap-4">
+              <span className="inline-flex flex-wrap items-center gap-2.5 sm:gap-4">
                 <span>{part1Text}</span>
                 {typedCount < HEADLINE_PART_1.length && (
                   <span className="animate-caret inline-block w-[3px] h-[0.85em] bg-indigo-600 dark:bg-indigo-400 rounded-full align-middle" />
@@ -305,7 +305,7 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-10 items-stretch pt-7 sm:pt-8 border-t border-slate-200/90 dark:border-white/[0.08]">
           {/* Left 5 Cols: Bio, Thumb-Friendly Actions & Verified Profiles */}
           <div
-            className="animate-hero-enter lg:col-span-5 flex flex-col justify-between gap-7"
+            className="animate-hero-enter lg:col-span-5 min-w-0 flex flex-col justify-between gap-7"
             style={{ animationDelay: "180ms" }}
           >
             <div className="space-y-5">
@@ -425,7 +425,7 @@ export default function HeroSection() {
 
           {/* Right 7 Cols: Sculpted Interactive Live Product Viewport */}
           <div
-            className="animate-hero-enter lg:col-span-7 flex flex-col justify-between"
+            className="animate-hero-enter lg:col-span-7 min-w-0 flex flex-col justify-between"
             style={{ animationDelay: "260ms" }}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
@@ -513,7 +513,7 @@ export default function HeroSection() {
             </div>
 
             {/* Interactive Selector Strip — Horizontal snap pills on mobile, 4-col grid on sm+ */}
-            <div className="flex sm:grid sm:grid-cols-4 gap-2 mt-3 overflow-x-auto sm:overflow-visible no-scrollbar pb-1 sm:pb-0 snap-x snap-mandatory">
+            <div className="w-full max-w-full flex sm:grid sm:grid-cols-4 gap-2 mt-3 overflow-x-auto sm:overflow-visible no-scrollbar pb-1 sm:pb-0 snap-x snap-mandatory">
               {SHOWCASE_ITEMS.map((item, idx) => {
                 const isActive = idx === activeIndex;
                 return (

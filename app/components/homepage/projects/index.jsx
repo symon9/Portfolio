@@ -89,7 +89,7 @@ export default function Projects() {
         className="animate-ambient pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[560px] h-[300px] rounded-full bg-gradient-to-r from-indigo-500/10 via-violet-500/8 to-cyan-500/10 dark:from-indigo-500/14 dark:via-violet-500/10 dark:to-cyan-500/10 blur-[110px] -z-10"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 relative">
         {/* Editorial Header */}
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl">
@@ -102,7 +102,7 @@ export default function Projects() {
           </div>
 
           {/* Minimal Filter Pills */}
-          <div className="overflow-x-auto no-scrollbar">
+          <div className="w-full lg:w-auto max-w-full overflow-x-auto no-scrollbar">
             <div className="inline-flex items-center gap-2 whitespace-nowrap">
               {CATEGORIES.map((cat) => {
                 const isActive = activeCategory === cat.id;

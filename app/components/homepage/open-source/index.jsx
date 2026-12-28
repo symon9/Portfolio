@@ -6,8 +6,8 @@ import { FiGitPullRequest, FiBookOpen } from "react-icons/fi";
 
 export default function OpenSourceSection() {
   return (
-    <section id="open-source" className="py-20 md:py-28 relative border-t border-slate-200 dark:border-white/[0.06]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="open-source" className="py-20 md:py-28 relative border-t border-slate-200 dark:border-white/[0.06] overflow-x-clip">
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Section Header */}
         <Reveal className="mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-3 shadow-sm dark:shadow-none">

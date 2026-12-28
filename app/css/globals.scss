@@ -46,6 +46,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -65,7 +67,8 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   font-feature-settings: "rlig" 1, "calt" 1;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   min-height: 100vh;
 }
 
