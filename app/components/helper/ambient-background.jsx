@@ -190,7 +190,13 @@ export default function AmbientBackground() {
     );
     visibilityObserver.observe(container);
 
-    const resizeObserver = new ResizeObserver(() => resize());
+    const resizeObserver = new ResizeObserver(() => {
+      const nextW = container.clientWidth || window.innerWidth;
+      const nextH = container.clientHeight || window.innerHeight;
+      if (Math.abs(nextW - width) > 20 || Math.abs(nextH - height) > 60) {
+        resize();
+      }
+    });
     resizeObserver.observe(container);
 
     resize();
