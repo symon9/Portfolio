@@ -44,7 +44,31 @@
   color-scheme: dark;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg-page: #090a0f;
+    --bg-surface-base: #0c0e17;
+    --bg-surface-card: #111422;
+    --bg-surface-card-subtle: #0e111d;
+    --bg-surface-muted: #171c2f;
+    --bg-surface-elevated: #1e243c;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-subtle-hover: rgba(255, 255, 255, 0.18);
+    --border-card: rgba(255, 255, 255, 0.08);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-faint: #64748b;
+    --grid-dot: rgba(255, 255, 255, 0.04);
+    --scrollbar-track: #090a0f;
+    --scrollbar-thumb: #1e2436;
+    --scrollbar-thumb-hover: #2a324b;
+    color-scheme: dark;
+  }
+}
+
 html {
+  background-color: var(--bg-page);
   scroll-behavior: smooth;
   overflow-x: clip;
   max-width: 100%;
@@ -124,20 +148,18 @@ body {
 @keyframes heroEnter {
   from {
     opacity: 0;
-    filter: blur(4px);
-    transform: translateY(32px) scale(0.97);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
-    filter: blur(0px);
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes accordionReveal {
   from {
     opacity: 0;
-    transform: translateY(-12px);
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
@@ -156,8 +178,7 @@ body {
 }
 
 .animate-hero-enter {
-  opacity: 0;
-  animation: heroEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: heroEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-accordion {
