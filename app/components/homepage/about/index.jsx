@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { personalData } from "@/utils/data/personal-data";
+import Reveal from "@/app/components/helper/reveal";
 import { FiUsers, FiCompass, FiZap, FiTrendingUp } from "react-icons/fi";
 
 const PHILOSOPHY_ICONS = [
@@ -20,7 +22,7 @@ export default function AboutSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Portrait & Quick Facts */}
-          <div className="lg:col-span-5 flex flex-col items-center sm:items-start">
+          <Reveal direction="right" className="lg:col-span-5 flex flex-col items-center sm:items-start">
             <div className="relative w-full max-w-sm aspect-[4/5] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 bg-white dark:bg-surface-card shadow-xl shadow-slate-200/50 dark:shadow-2xl dark:shadow-black/50 group">
               <Image
                 src={personalData.profile}
@@ -44,10 +46,15 @@ export default function AboutSection() {
 
             {/* Quick stats strip below portrait */}
             <div className="grid grid-cols-3 gap-3 w-full max-w-sm mt-6">
-              <div className="p-3 rounded-xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/5 text-center shadow-sm dark:shadow-none">
-                <div className="text-lg font-bold text-slate-900 dark:text-white font-mono">4k+</div>
+              <Link
+                href="https://open-vsx.org/extension/symon9/symon9-commitcraft"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/5 hover:border-indigo-400/60 dark:hover:border-indigo-500/40 text-center shadow-sm dark:shadow-none transition-colors group"
+              >
+                <div className="text-lg font-bold text-slate-900 dark:text-white font-mono group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">6.2k+</div>
                 <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">CommitCraft Installs</div>
-              </div>
+              </Link>
               <div className="p-3 rounded-xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/5 text-center shadow-sm dark:shadow-none">
                 <div className="text-lg font-bold text-indigo-600 dark:text-indigo-400 font-mono">Co-founder</div>
                 <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">MOMI Bump</div>
@@ -57,10 +64,10 @@ export default function AboutSection() {
                 <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">Web &amp; AI</div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Bio Narrative & Engineering Philosophy */}
-          <div className="lg:col-span-7">
+          <Reveal direction="left" delay={100} className="lg:col-span-7">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-6">
               Turning complex technical ideas into reliable, well-crafted products.
             </h2>
@@ -84,9 +91,9 @@ export default function AboutSection() {
               {/* 4 Pillars Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {personalData.principles.map((principle, index) => (
+                  <Reveal key={principle.title} delay={index * 70}>
                   <div
-                    key={principle.title}
-                    className="p-4 rounded-xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/10 transition-colors shadow-sm dark:shadow-none"
+                    className="hover-lift h-full p-4 rounded-xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/5 hover:border-indigo-300/70 dark:hover:border-indigo-400/30 shadow-sm dark:shadow-none"
                   >
                     <div className="flex items-center gap-2.5 mb-2">
                       {PHILOSOPHY_ICONS[index % PHILOSOPHY_ICONS.length]}
@@ -98,10 +105,11 @@ export default function AboutSection() {
                       {principle.description}
                     </p>
                   </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

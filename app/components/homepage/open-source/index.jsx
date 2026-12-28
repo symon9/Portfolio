@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { openSourceProjects, engineeringPerspectives } from "@/utils/data/open-source";
+import Reveal from "@/app/components/helper/reveal";
 import { BsGithub } from "react-icons/bs";
 import { FiGitPullRequest, FiBookOpen } from "react-icons/fi";
 
@@ -8,7 +9,7 @@ export default function OpenSourceSection() {
     <section id="open-source" className="py-20 md:py-28 relative border-t border-slate-200 dark:border-white/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mb-14">
+        <Reveal className="mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-3 shadow-sm dark:shadow-none">
             <span>OPEN SOURCE &amp; NOTES</span>
           </div>
@@ -18,14 +19,14 @@ export default function OpenSourceSection() {
           <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
             Building in the open, crafting developer tools, VS Code extensions, and writing about real-world software architecture.
           </p>
-        </div>
+        </Reveal>
 
         {/* Top: Open Source Highlights */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-          {openSourceProjects.map((project) => (
+          {openSourceProjects.map((project, idx) => (
+            <Reveal key={project.name} delay={idx * 90}>
             <div
-              key={project.name}
-              className="rounded-2xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 p-6 sm:p-8 flex flex-col justify-between transition-all group shadow-lg shadow-slate-200/50 dark:shadow-black/20"
+              className="hover-lift h-full rounded-2xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 hover:border-indigo-400/50 dark:hover:border-indigo-400/35 p-6 sm:p-8 flex flex-col justify-between group shadow-lg shadow-slate-200/50 dark:shadow-black/20"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -78,23 +79,24 @@ export default function OpenSourceSection() {
                 </Link>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
 
         {/* Bottom: Engineering Notes & Architectural Observations */}
         <div>
-          <div className="flex items-center gap-3 mb-6">
+          <Reveal className="flex items-center gap-3 mb-6">
             <FiBookOpen className="text-indigo-600 dark:text-indigo-400" size={16} />
             <h3 className="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold">
               Engineering Notes &amp; Systems Thinking
             </h3>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {engineeringPerspectives.map((note) => (
+            {engineeringPerspectives.map((note, idx) => (
+              <Reveal key={note.title} delay={idx * 80}>
               <div
-                key={note.title}
-                className="p-5 rounded-xl bg-white dark:bg-surface-base border border-slate-200 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/10 transition-colors flex flex-col justify-between shadow-sm dark:shadow-none"
+                className="hover-lift h-full p-5 rounded-xl bg-white dark:bg-surface-base border border-slate-200 dark:border-white/5 hover:border-indigo-300/70 dark:hover:border-indigo-400/30 flex flex-col justify-between shadow-sm dark:shadow-none"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2.5">
@@ -113,6 +115,7 @@ export default function OpenSourceSection() {
                   </p>
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { personalData } from "@/utils/data/personal-data";
+import Reveal from "@/app/components/helper/reveal";
 import { toast } from "react-toastify";
 import { BsGithub, BsLinkedin } from "react-icons/bs";
 import { FiMail, FiPhone, FiMapPin, FiSend, FiCopy, FiCheck, FiArrowUpRight } from "react-icons/fi";
@@ -71,7 +72,7 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Direct Outreach & Info */}
-          <div className="lg:col-span-5">
+          <Reveal direction="right" className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-4 shadow-sm dark:shadow-none">
               <span>GET IN TOUCH</span>
             </div>
@@ -87,7 +88,7 @@ export default function ContactSection() {
             {/* Direct Contact Cards */}
             <div className="space-y-3 mb-8">
               {/* Email with Copy Action */}
-              <div className="p-3.5 rounded-xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 flex items-center justify-between shadow-sm dark:shadow-none">
+              <div className="hover-lift p-3.5 rounded-xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 hover:border-indigo-300/70 dark:hover:border-indigo-400/30 flex items-center justify-between shadow-sm dark:shadow-none">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-surface-base border border-slate-200 dark:border-white/5 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
                     <FiMail size={16} />
@@ -117,7 +118,7 @@ export default function ContactSection() {
               </div>
 
               {/* Phone */}
-              <div className="p-3.5 rounded-xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 flex items-center gap-3 shadow-sm dark:shadow-none">
+              <div className="hover-lift p-3.5 rounded-xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 hover:border-indigo-300/70 dark:hover:border-indigo-400/30 flex items-center gap-3 shadow-sm dark:shadow-none">
                 <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-surface-base border border-slate-200 dark:border-white/5 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
                   <FiPhone size={16} />
                 </div>
@@ -135,7 +136,7 @@ export default function ContactSection() {
               </div>
 
               {/* Location */}
-              <div className="p-3.5 rounded-xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 flex items-center gap-3 shadow-sm dark:shadow-none">
+              <div className="hover-lift p-3.5 rounded-xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 hover:border-indigo-300/70 dark:hover:border-indigo-400/30 flex items-center gap-3 shadow-sm dark:shadow-none">
                 <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-surface-base border border-slate-200 dark:border-white/5 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
                   <FiMapPin size={16} />
                 </div>
@@ -173,10 +174,10 @@ export default function ContactSection() {
                 <FiArrowUpRight size={12} className="text-slate-400 dark:text-slate-500" />
               </Link>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Clean Interactive Contact Form */}
-          <div className="lg:col-span-7 w-full">
+          <Reveal direction="left" delay={110} className="lg:col-span-7 w-full">
             <div className="rounded-2xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 p-6 sm:p-8 lg:p-10 shadow-xl shadow-slate-200/50 dark:shadow-black/20">
               <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
                 Send a Direct Message
@@ -260,21 +261,21 @@ export default function ContactSection() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold text-sm transition-all shadow-md shadow-indigo-600/25"
+                    className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] disabled:opacity-50 text-white font-semibold text-sm transition-all shadow-md shadow-indigo-600/25"
                   >
                     {isSubmitting ? (
                       <span>Sending Message...</span>
                     ) : (
                       <>
                         <span>Send Message</span>
-                        <FiSend size={15} />
+                        <FiSend size={15} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </>
                     )}
                   </button>
                 </div>
               </form>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
