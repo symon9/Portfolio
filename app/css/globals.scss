@@ -116,3 +116,141 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Professional motion utilities */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(32px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes accordionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ambientDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, 12px, 0) scale(1.05);
+  }
+}
+
+.animate-hero-enter {
+  opacity: 0;
+  animation: heroEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-accordion {
+  animation: accordionReveal 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ambient {
+  animation: ambientDrift 16s ease-in-out infinite;
+}
+
+.hover-lift {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.28s ease,
+    background-color 0.25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+}
+
+@keyframes caretBlink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: caretBlink 0.9s step-end infinite;
+}
+
+/* Architectural section patterns */
+.bg-blueprint-grid {
+  background-image: linear-gradient(
+    to right,
+    rgba(99, 102, 241, 0.045) 1px,
+    transparent 1px
+  );
+  background-size: 96px 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 85%, transparent 100%);
+}
+
+.dark .bg-blueprint-grid {
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px
+  );
+}
+
+.bg-canvas-dots {
+  background-image: radial-gradient(rgba(99, 102, 241, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .bg-canvas-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+}
+
+/* Global slow-drifting background orbs */
+@keyframes orbFloatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(35px, -25px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-25px, 30px, 0) scale(0.96);
+  }
+}
+
+@keyframes orbFloatReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(-35px, 28px, 0) scale(0.95);
+  }
+  66% {
+    transform: translate3d(28px, -22px, 0) scale(1.05);
+  }
+}
+
+.animate-orb-slow {
+  animation: orbFloatSlow 24s ease-in-out infinite;
+}
+
+.animate-orb-reverse {
+  animation: orbFloatReverse 28s ease-in-out infinite;
+}

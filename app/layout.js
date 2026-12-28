@@ -3,12 +3,14 @@ import ToastProvider from "./components/toast-provider";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
 import ScrollToTop from "./components/helper/scroll-to-top";
+import ScrollProgress from "./components/helper/scroll-progress";
+import AmbientBackground from "./components/helper/ambient-background";
 import "./css/globals.scss";
 
 export const metadata = {
   title: "Simon Emmanuel - Software Engineer · Full-Stack & AI",
   description:
-    "Simon Emmanuel is a Software Engineer based in Kano, Nigeria. Building full-stack web applications, AI-powered developer tools, and thoughtful digital products from idea to production.",
+    "Simon Emmanuel is a Software Engineer based in Kano, Nigeria. Building full-stack web applications and thoughtful digital products from idea to production.",
   keywords: [
     "Simon Emmanuel",
     "symon9",
@@ -42,7 +44,7 @@ export const metadata = {
   openGraph: {
     title: "Simon Emmanuel - Software Engineer · Full-Stack & AI",
     description:
-      "Software Engineer building full-stack products, AI-powered developer tools, and thoughtful digital experiences from idea to production.",
+      "Software Engineer building full-stack products and thoughtful digital experiences from idea to production.",
     url: "https://iamsimon.netlify.app",
     siteName: "Simon Emmanuel Portfolio",
     locale: "en_US",
@@ -60,7 +62,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Simon Emmanuel - Software Engineer · Full-Stack & AI",
     description:
-      "Software Engineer building full-stack products, AI-powered developer tools, and thoughtful digital experiences from idea to production.",
+      "Software Engineer building full-stack products and thoughtful digital experiences from idea to production.",
     images: ["/profile.jpg"],
   },
   robots: {
@@ -93,7 +95,7 @@ const jsonLd = {
       image: "https://iamsimon.netlify.app/profile.jpg",
       jobTitle: "Software Engineer",
       description:
-        "Full-stack software engineer building web applications, mobile experiences, AI-powered developer tools, and digital products from idea to production.",
+        "Full-stack software engineer building web applications, mobile experiences, and digital products from idea to production.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Kano",
@@ -125,7 +127,7 @@ const jsonLd = {
       url: "https://iamsimon.netlify.app",
       name: "Simon Emmanuel - Software Engineer Portfolio",
       description:
-        "Portfolio of Simon Emmanuel, Software Engineer specializing in full-stack web applications, AI-powered developer tools, and digital products.",
+        "Portfolio of Simon Emmanuel, Software Engineer specializing in full-stack web applications and digital products.",
       publisher: {
         "@id": "https://iamsimon.netlify.app/#person",
       },
@@ -167,7 +169,9 @@ export default function RootLayout({ children }) {
       <body className="bg-[#f8fafc] dark:bg-[#090a0f] text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col justify-between transition-colors duration-150">
         <ThemeProvider>
           <ToastProvider />
-          <div className="fixed inset-0 pointer-events-none bg-grid-pattern bg-grid-md opacity-60 dark:opacity-30 z-0" />
+          <div className="fixed inset-0 pointer-events-none bg-grid-pattern bg-grid-md opacity-50 dark:opacity-25 z-0" />
+          <AmbientBackground />
+          <ScrollProgress />
           <Navbar />
           <main className="relative z-10 flex-grow">
             {children}
