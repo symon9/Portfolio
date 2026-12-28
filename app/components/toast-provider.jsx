@@ -5,7 +5,9 @@ import "react-toastify/dist/ReactToastify.css";
 import { useTheme } from "./theme-provider";
 
 export default function ToastProvider() {
-  const { resolvedTheme } = useTheme();
+  const { resolvedTheme, mounted } = useTheme();
+
+  if (!mounted) return null;
 
   return (
     <ToastContainer

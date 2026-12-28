@@ -138,7 +138,7 @@ const jsonLd = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <head>
+      <body className="bg-[var(--bg-page)] text-[var(--text-primary)] font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col justify-between">
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -166,8 +166,6 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body className="bg-[var(--bg-page)] text-[var(--text-primary)] font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col justify-between">
         <ThemeProvider>
           <ToastProvider />
           <div className="fixed inset-0 pointer-events-none bg-grid-pattern bg-grid-md opacity-50 dark:opacity-25 z-0" />
