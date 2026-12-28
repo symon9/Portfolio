@@ -66,9 +66,10 @@ export default function HeroSection() {
   const [isPaused, setIsPaused] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [kanoTime, setKanoTime] = useState("");
-  const [typedCount, setTypedCount] = useState(0);
+  // Progressive enhancement: start fully rendered on SSR / before JS loads
+  const [typedCount, setTypedCount] = useState(TOTAL_HEADLINE_CHARS);
 
-  // Smooth looping typewriter reveal for the Hero headline
+  // Smooth looping typewriter after hydration (keeps full headline visible on first paint)
   useEffect(() => {
     if (
       typeof window !== "undefined" &&
@@ -78,8 +79,8 @@ export default function HeroSection() {
       return;
     }
 
-    let current = 0;
-    let isDeleting = false;
+    let current = TOTAL_HEADLINE_CHARS;
+    let isDeleting = true;
     let timeoutId;
 
     const tick = () => {
@@ -114,7 +115,8 @@ export default function HeroSection() {
       }
     };
 
-    timeoutId = setTimeout(tick, 220);
+    // Let visitors read the SSR-rendered headline first, then begin looping
+    timeoutId = setTimeout(tick, 2400);
     return () => clearTimeout(timeoutId);
   }, []);
 
