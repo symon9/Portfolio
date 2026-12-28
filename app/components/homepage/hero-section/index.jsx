@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { personalData } from "@/utils/data/personal-data";
+import AmbientBackground from "@/app/components/helper/ambient-background";
 import { BsGithub, BsLinkedin } from "react-icons/bs";
 import {
   FiArrowDown,
@@ -174,18 +175,10 @@ export default function HeroSection() {
 
   return (
     <section className="relative pt-4 pb-16 sm:pt-8 md:pt-12 md:pb-24 overflow-x-clip">
-      {/* Multi-layered subtle ambient glow */}
-      <div
-        aria-hidden="true"
-        className="animate-ambient pointer-events-none absolute -top-24 right-0 w-[340px] sm:w-[620px] h-[300px] sm:h-[420px] rounded-full bg-gradient-to-bl from-indigo-500/15 via-violet-500/10 to-transparent dark:from-indigo-500/20 dark:via-cyan-500/10 blur-[100px] -z-10"
-      />
-      <div
-        aria-hidden="true"
-        className="animate-ambient pointer-events-none absolute bottom-0 -left-24 w-[280px] sm:w-[460px] h-[260px] rounded-full bg-gradient-to-tr from-cyan-500/10 via-indigo-500/5 to-transparent dark:from-cyan-500/12 dark:via-indigo-500/8 blur-[100px] -z-10"
-        style={{ animationDelay: "-8s" }}
-      />
+      {/* Interactive Constellation & Aurora Background scoped strictly to Hero */}
+      <AmbientBackground />
 
-      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div className="relative z-10 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Top Architectural Metadata Rail — single clean line on mobile */}
         <div
           className="animate-hero-enter flex items-center justify-between gap-3 pb-4 sm:pb-5 mb-7 sm:mb-10 md:mb-12 border-b border-slate-200/90 dark:border-white/[0.08] text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400"

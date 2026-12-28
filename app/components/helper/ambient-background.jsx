@@ -3,11 +3,13 @@
 import { useEffect, useRef } from "react";
 
 export default function AmbientBackground() {
+  const containerRef = useRef(null);
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!container || !canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -16,15 +18,16 @@ export default function AmbientBackground() {
     ).matches;
 
     let animationFrameId = null;
-    let width = window.innerWidth;
-    let height = window.innerHeight;
+    let isVisible = true;
+    let width = container.clientWidth || window.innerWidth;
+    let height = container.clientHeight || window.innerHeight;
     let isDark = document.documentElement.classList.contains("dark");
     const mouse = { x: -9999, y: -9999, active: false };
 
     const getParticleCount = () => {
-      if (width < 640) return 24;
-      if (width < 1024) return 38;
-      return 52;
+      if (width < 640) return 26;
+      if (width < 1024) return 40;
+      return 56;
     };
 
     let particles = [];
@@ -34,17 +37,17 @@ export default function AmbientBackground() {
       particles = Array.from({ length: count }, (_, idx) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.38,
-        vy: (Math.random() - 0.5) * 0.38,
-        radius: Math.random() * 1.4 + 1.0,
-        accent: idx % 3 === 0, // 1/3 cyan accent, 2/3 indigo accent
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        radius: Math.random() * 1.45 + 1.0,
+        accent: idx % 3 === 0,
       }));
     };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = container.clientWidth || window.innerWidth;
+      height = container.clientHeight || window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -61,8 +64,8 @@ export default function AmbientBackground() {
 
       const primaryRgb = isDark ? "129, 140, 248" : "99, 102, 241";
       const accentRgb = isDark ? "34, 211, 238" : "6, 182, 212";
-      const dotOpacity = isDark ? 0.42 : 0.28;
-      const lineBaseOpacity = isDark ? 0.16 : 0.12;
+      const dotOpacity = isDark ? 0.46 : 0.3;
+      const lineBaseOpacity = isDark ? 0.18 : 0.13;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -71,7 +74,6 @@ export default function AmbientBackground() {
           p.x += p.vx;
           p.y += p.vy;
 
-          // Subtle mouse gravity
           if (mouse.active) {
             const dx = mouse.x - p.x;
             const dy = mouse.y - p.y;
@@ -84,20 +86,17 @@ export default function AmbientBackground() {
             }
           }
 
-          // Smooth wrap around viewport edges
           if (p.x < -10) p.x = width + 10;
           if (p.x > width + 10) p.x = -10;
           if (p.y < -10) p.y = height + 10;
           if (p.y > height + 10) p.y = -10;
         }
 
-        // Draw node
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${p.accent ? accentRgb : primaryRgb}, ${dotOpacity})`;
         ctx.fill();
 
-        // Draw constellation links to nearby nodes
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dx = p.x - p2.x;
@@ -115,13 +114,12 @@ export default function AmbientBackground() {
           }
         }
 
-        // Subtle interactive tether to cursor
         if (mouse.active) {
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < mouseDistance) {
-            const alpha = (1 - dist / mouseDistance) * (isDark ? 0.28 : 0.2);
+            const alpha = (1 - dist / mouseDistance) * (isDark ? 0.3 : 0.22);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(mouse.x, mouse.y);
@@ -134,25 +132,41 @@ export default function AmbientBackground() {
     };
 
     const loop = () => {
-      if (!document.hidden) {
+      if (isVisible && !document.hidden) {
         draw();
       }
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && isVisible) {
+        animationFrameId = window.requestAnimationFrame(loop);
+      } else {
+        animationFrameId = null;
+      }
+    };
+
+    const startLoop = () => {
+      if (prefersReducedMotion) {
+        draw();
+      } else if (animationFrameId === null) {
         animationFrameId = window.requestAnimationFrame(loop);
       }
     };
 
     const handleMouseMove = (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-      mouse.active = true;
+      const rect = canvas.getBoundingClientRect();
+      const relX = e.clientX - rect.left;
+      const relY = e.clientY - rect.top;
+      if (relX >= 0 && relX <= rect.width && relY >= 0 && relY <= rect.height) {
+        mouse.x = relX;
+        mouse.y = relY;
+        mouse.active = true;
+      } else {
+        mouse.active = false;
+      }
     };
 
     const handleMouseLeave = () => {
       mouse.active = false;
     };
 
-    // Keep particle colors synced with dark/light theme toggles
     const themeObserver = new MutationObserver(() => {
       isDark = document.documentElement.classList.contains("dark");
       if (prefersReducedMotion) draw();
@@ -162,14 +176,26 @@ export default function AmbientBackground() {
       attributeFilter: ["class"],
     });
 
-    resize();
-    if (prefersReducedMotion) {
-      draw();
-    } else {
-      animationFrameId = window.requestAnimationFrame(loop);
-    }
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          startLoop();
+        } else if (animationFrameId !== null) {
+          window.cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+        }
+      },
+      { threshold: 0.01 }
+    );
+    visibilityObserver.observe(container);
 
-    window.addEventListener("resize", resize, { passive: true });
+    const resizeObserver = new ResizeObserver(() => resize());
+    resizeObserver.observe(container);
+
+    resize();
+    startLoop();
+
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("mouseleave", handleMouseLeave, { passive: true });
 
@@ -178,7 +204,8 @@ export default function AmbientBackground() {
         window.cancelAnimationFrame(animationFrameId);
       }
       themeObserver.disconnect();
-      window.removeEventListener("resize", resize);
+      visibilityObserver.disconnect();
+      resizeObserver.disconnect();
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseleave", handleMouseLeave);
     };
@@ -186,13 +213,13 @@ export default function AmbientBackground() {
 
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+      className="absolute inset-0 pointer-events-none z-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_80%,transparent_100%)]"
     >
       {/* Slow-Drifting Soft Aurora Orbs */}
-      <div className="animate-orb-slow absolute -top-[15%] -left-[10%] w-[420px] sm:w-[680px] h-[420px] sm:h-[680px] rounded-full bg-indigo-500/[0.07] dark:bg-indigo-600/[0.11] blur-[120px]" />
-      <div className="animate-orb-reverse absolute top-[35%] -right-[12%] w-[360px] sm:w-[600px] h-[360px] sm:h-[600px] rounded-full bg-cyan-500/[0.06] dark:bg-cyan-500/[0.08] blur-[120px]" />
-      <div className="animate-orb-slow absolute -bottom-[18%] left-[25%] w-[380px] sm:w-[620px] h-[380px] sm:h-[620px] rounded-full bg-violet-500/[0.06] dark:bg-violet-600/[0.09] blur-[130px]" />
+      <div className="animate-orb-slow absolute -top-[20%] -left-[10%] w-[380px] sm:w-[620px] h-[380px] sm:h-[620px] rounded-full bg-indigo-500/[0.08] dark:bg-indigo-600/[0.12] blur-[110px]" />
+      <div className="animate-orb-reverse absolute top-[25%] -right-[10%] w-[340px] sm:w-[560px] h-[340px] sm:h-[560px] rounded-full bg-cyan-500/[0.07] dark:bg-cyan-500/[0.09] blur-[110px]" />
 
       {/* Interactive Constellation Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />

@@ -4,7 +4,6 @@ import Navbar from "./components/navbar";
 import Footer from "./components/footer";
 import ScrollToTop from "./components/helper/scroll-to-top";
 import ScrollProgress from "./components/helper/scroll-progress";
-import AmbientBackground from "./components/helper/ambient-background";
 import "./css/globals.scss";
 
 export const metadata = {
@@ -170,7 +169,6 @@ export default function RootLayout({ children }) {
         <ThemeProvider>
           <ToastProvider />
           <div className="fixed inset-0 pointer-events-none bg-grid-pattern bg-grid-md opacity-50 dark:opacity-25 z-0" />
-          <AmbientBackground />
           <ScrollProgress />
           <Navbar />
           <main className="relative z-10 flex-grow w-full overflow-x-clip">
