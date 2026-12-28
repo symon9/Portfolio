@@ -26,7 +26,7 @@ export function ThemeProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !mounted) return;
 
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -39,10 +39,12 @@ export function ThemeProvider({ children }) {
       if (isDark) {
         root.classList.add("dark");
         root.classList.remove("light");
+        root.style.colorScheme = "dark";
         setResolvedTheme("dark");
       } else {
         root.classList.add("light");
         root.classList.remove("dark");
+        root.style.colorScheme = "light";
         setResolvedTheme("light");
       }
     };

@@ -140,10 +140,6 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
@@ -155,17 +151,23 @@ export default function RootLayout({ children }) {
                   if (isDark) {
                     root.classList.add('dark');
                     root.classList.remove('light');
+                    root.style.colorScheme = 'dark';
                   } else {
                     root.classList.add('light');
                     root.classList.remove('dark');
+                    root.style.colorScheme = 'light';
                   }
                 } catch (e) {}
               })();
             `,
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
-      <body className="bg-[#f8fafc] dark:bg-[#090a0f] text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col justify-between transition-colors duration-150">
+      <body className="bg-[#f8fafc] dark:bg-[#090a0f] text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col justify-between">
         <ThemeProvider>
           <ToastProvider />
           <div className="fixed inset-0 pointer-events-none bg-grid-pattern bg-grid-md opacity-50 dark:opacity-25 z-0" />
