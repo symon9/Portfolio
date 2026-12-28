@@ -4,19 +4,29 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { projectsData } from "@/utils/data/projects-data";
+import Reveal from "@/app/components/helper/reveal";
 import { BsGithub } from "react-icons/bs";
-import { FiExternalLink, FiLayers, FiAlertCircle, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import {
+  FiArrowUpRight,
+  FiChevronDown,
+  FiChevronLeft,
+  FiChevronRight,
+  FiLayers,
+  FiAlertCircle,
+} from "react-icons/fi";
 
 const CATEGORIES = [
-  { id: "all", label: "All Projects" },
-  { id: "ai-tools", label: "AI & Developer Tooling" },
-  { id: "fullstack", label: "Full-Stack Systems" },
-  { id: "web-apps", label: "Web Applications" },
+  { id: "all", label: "All" },
+  { id: "ai-tools", label: "Developer Tooling" },
+  { id: "fullstack", label: "Full-Stack" },
+  { id: "web-apps", label: "Web Apps" },
 ];
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [selectedImages, setSelectedImages] = useState({});
+  const [expandedFeatured, setExpandedFeatured] = useState({});
+  const [expandedArchiveId, setExpandedArchiveId] = useState(null);
 
   useEffect(() => {
     const multiImageProjects = projectsData.filter(
@@ -33,7 +43,7 @@ export default function Projects() {
         });
         return next;
       });
-    }, 3800);
+    }, 4200);
 
     return () => clearInterval(timer);
   }, []);
@@ -46,336 +56,472 @@ export default function Projects() {
   const featuredProjects = filteredProjects.filter((p) => p.featured);
   const secondaryProjects = filteredProjects.filter((p) => !p.featured);
 
+  const getCategoryCount = (catId) =>
+    catId === "all"
+      ? projectsData.length
+      : projectsData.filter((p) => p.category === catId).length;
+
+  const toggleFeaturedDetails = (id) => {
+    setExpandedFeatured((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const stepImage = (project, delta) => {
+    if (!project.images || project.images.length <= 1) return;
+    setSelectedImages((prev) => {
+      const current = prev[project.id] ?? 0;
+      return {
+        ...prev,
+        [project.id]:
+          (current + delta + project.images.length) % project.images.length,
+      };
+    });
+  };
+
   return (
-    <section id="work" className="py-20 md:py-28 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-3 shadow-sm dark:shadow-none">
-            <span>SELECTED WORK</span>
+    <section id="work" className="py-20 md:py-28 relative overflow-x-clip">
+      {/* Architectural Blueprint Grid Pattern & Soft Ambient Wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-blueprint-grid -z-10"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-ambient pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[560px] h-[300px] rounded-full bg-gradient-to-r from-indigo-500/10 via-violet-500/8 to-cyan-500/10 dark:from-indigo-500/14 dark:via-violet-500/10 dark:to-cyan-500/10 blur-[110px] -z-10"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        {/* Editorial Header */}
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div className="max-w-2xl">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-indigo-600 dark:text-indigo-400 font-semibold mb-3">
+              SELECTED WORK
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+              Engineered for impact &amp; performance.
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Engineered for impact &amp; performance.
-          </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
-            From open-source AI developer tools with 4k+ installs to maternal digital health and low-latency streaming infrastructure.
-          </p>
-        </div>
 
-        {/* Filter Pills - single cohesive row without awkward wrapping */}
-        <div className="mb-12 overflow-x-auto no-scrollbar pb-1">
-          <div className="inline-flex items-center gap-1.5 p-1.5 rounded-xl bg-slate-100 dark:bg-[#111422] border border-slate-200 dark:border-white/10 whitespace-nowrap shadow-sm dark:shadow-none">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
-                  activeCategory === cat.id
-                    ? "bg-indigo-600 text-white shadow-sm font-semibold"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-white/[0.04]"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Featured Projects: Flagship Two-Column Cards */}
-        {featuredProjects.length > 0 && (
-          <div className="space-y-12 mb-16">
-            {featuredProjects.map((project) => (
-              <div
-                key={project.id}
-                className="rounded-2xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all duration-300 overflow-hidden shadow-xl shadow-slate-200/50 dark:shadow-black/20 group"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                  {/* Left Column: Image Preview */}
-                  <div className="lg:col-span-6 relative bg-slate-100 dark:bg-slate-950 flex flex-col justify-center overflow-hidden min-h-[300px] lg:min-h-[440px] border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-white/10">
-                    <div className="relative w-full h-full min-h-[300px] lg:min-h-[440px] flex items-center justify-center p-4 sm:p-6">
-                      {(() => {
-                        const activeIdx = selectedImages[project.id] ?? 0;
-                        const currentSrc = project.images ? project.images[activeIdx] || project.images[0] : project.image;
-                        return (
-                          <>
-                            {project.images && project.images.length > 1 ? (
-                              <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl border border-slate-200/80 dark:border-white/10 shadow-lg dark:shadow-2xl">
-                                {project.images.map((imgSrc, idx) => {
-                                  const isActive = activeIdx === idx;
-                                  return (
-                                    <Image
-                                      key={imgSrc}
-                                      src={imgSrc}
-                                      alt={`${project.name} preview ${idx + 1}`}
-                                      fill
-                                      sizes="(max-width: 1024px) 100vw, 50vw"
-                                      className={`object-cover object-top transition-all duration-700 ease-in-out ${
-                                        isActive
-                                          ? "opacity-100 scale-100 z-10"
-                                          : "opacity-0 scale-[1.02] pointer-events-none z-0"
-                                      }`}
-                                      priority={idx === 0}
-                                    />
-                                  );
-                                })}
-                              </div>
-                            ) : (
-                              <Image
-                                src={currentSrc}
-                                alt={project.name}
-                                width={900}
-                                height={550}
-                                unoptimized={currentSrc?.endsWith(".gif")}
-                                className="w-full h-auto object-cover rounded-xl border border-slate-200/80 dark:border-white/10 shadow-lg dark:shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]"
-                                priority={project.id === "codemind-ai"}
-                              />
-                            )}
-
-                            {project.images && project.images.length > 1 && (
-                              <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2 py-1 rounded-full bg-slate-950/80 dark:bg-black/80 backdrop-blur-md border border-white/15 shadow-xl z-20 text-white">
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setSelectedImages((prev) => ({
-                                      ...prev,
-                                      [project.id]: (activeIdx - 1 + project.images.length) % project.images.length,
-                                    }));
-                                  }}
-                                  className="p-1 rounded-full hover:bg-white/15 text-slate-300 hover:text-white transition-colors"
-                                  aria-label="Previous screenshot"
-                                >
-                                  <FiChevronLeft size={13} />
-                                </button>
-
-                                <div className="flex items-center gap-1.5 px-1.5">
-                                  {project.images.map((img, idx) => {
-                                    const isCurrent = activeIdx === idx;
-                                    return (
-                                      <button
-                                        key={img}
-                                        type="button"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          setSelectedImages((prev) => ({ ...prev, [project.id]: idx }));
-                                        }}
-                                        className="py-1 focus:outline-none flex items-center"
-                                        aria-label={`Screenshot ${idx + 1}`}
-                                      >
-                                        <span
-                                          className={`h-1.5 rounded-full transition-all duration-300 ${
-                                            isCurrent
-                                              ? "w-5 bg-indigo-500 shadow-sm"
-                                              : "w-1.5 bg-white/40 hover:bg-white/70"
-                                          }`}
-                                        />
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-
-                                <span className="text-[10px] font-mono text-slate-300 px-1 select-none">
-                                  {activeIdx + 1}/{project.images.length}
-                                </span>
-
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setSelectedImages((prev) => ({
-                                      ...prev,
-                                      [project.id]: (activeIdx + 1) % project.images.length,
-                                    }));
-                                  }}
-                                  className="p-1 rounded-full hover:bg-white/15 text-slate-300 hover:text-white transition-colors"
-                                  aria-label="Next screenshot"
-                                >
-                                  <FiChevronRight size={13} />
-                                </button>
-                              </div>
-                            )}
-                          </>
-                        );
-                      })()}
-                    </div>
-                  </div>
-
-                  {/* Right Column: Deep Technical Case Details */}
-                  <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-                    <div>
-                      {/* Badge / Category */}
-                      <div className="flex flex-wrap items-center gap-2 mb-3">
-                        <span className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300">
-                          {project.badge}
-                        </span>
-                        {project.isOpenSource && (
-                          <span className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300">
-                            Open Source
-                          </span>
-                        )}
-                        <span className="text-xs font-mono text-slate-500">
-                          Role: {project.role}
-                        </span>
-                      </div>
-
-                      {/* Title & Tagline */}
-                      <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight">
-                        {project.name}
-                      </h3>
-                      <p className="text-sm font-medium text-indigo-600 dark:text-indigo-300 mb-4">
-                        {project.tagline}
-                      </p>
-
-                      {/* Description */}
-                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-                        {project.description}
-                      </p>
-
-                      {/* Problem & Architectural Decisions */}
-                      <div className="space-y-3.5 mb-6">
-                        <div className="p-3.5 rounded-xl bg-amber-500/[0.06] dark:bg-surface-base border border-amber-500/20 dark:border-white/5">
-                          <div className="flex items-center gap-2 text-xs font-semibold text-amber-700 dark:text-amber-300 mb-1">
-                            <FiAlertCircle size={14} />
-                            <span>The Problem</span>
-                          </div>
-                          <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                            {project.problem}
-                          </p>
-                        </div>
-
-                        <div className="p-3.5 rounded-xl bg-cyan-500/[0.06] dark:bg-surface-base border border-cyan-500/20 dark:border-white/5">
-                          <div className="flex items-center gap-2 text-xs font-semibold text-cyan-700 dark:text-cyan-300 mb-1">
-                            <FiLayers size={14} />
-                            <span>Technical Architecture</span>
-                          </div>
-                          <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                            {project.architecture}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Footer: Tools & Links */}
-                    <div className="pt-4 border-t border-slate-200 dark:border-white/[0.08]">
-                      {/* Tech Stacks */}
-                      <div className="flex flex-wrap gap-1.5 mb-5">
-                        {project.tools.map((tool) => (
-                          <span
-                            key={tool}
-                            className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/[0.06]"
-                          >
-                            {tool}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Links */}
-                      <div className="flex items-center gap-4">
-                        {project.code && (
-                          <Link
-                            href={project.code}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-xs font-medium px-4 py-2 rounded-lg bg-slate-100 dark:bg-surface-elevated hover:bg-slate-200 dark:hover:bg-white/10 text-slate-800 dark:text-white border border-slate-300 dark:border-white/10 transition-colors shadow-sm dark:shadow-none"
-                          >
-                            <BsGithub size={14} />
-                            <span>GitHub Repository</span>
-                          </Link>
-                        )}
-                        {project.demo && (
-                          <Link
-                            href={project.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition-colors shadow-sm"
-                          >
-                            <span>Live Project / Extension</span>
-                            <FiExternalLink size={14} />
-                          </Link>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Secondary Projects Grid */}
-        {secondaryProjects.length > 0 && (
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <span className="w-8 h-[1px] bg-slate-300 dark:bg-white/20" />
-              <h3 className="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold">
-                Additional Production &amp; Web Applications
-              </h3>
+          {/* Minimal Filter Pills */}
+          <div className="overflow-x-auto no-scrollbar">
+            <div className="inline-flex items-center gap-2 whitespace-nowrap">
+              {CATEGORIES.map((cat) => {
+                const isActive = activeCategory === cat.id;
+                const count = getCategoryCount(cat.id);
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveCategory(cat.id)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                      isActive
+                        ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-slate-900 dark:border-white font-semibold"
+                        : "bg-transparent text-slate-600 dark:text-slate-400 border-slate-200 dark:border-white/10 hover:border-slate-400 dark:hover:border-white/25 hover:text-slate-900 dark:hover:text-white"
+                    }`}
+                  >
+                    <span>{cat.label}</span>
+                    <span
+                      className={`font-mono text-[10px] ${
+                        isActive
+                          ? "text-slate-300 dark:text-slate-600"
+                          : "text-slate-400 dark:text-slate-500"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
+          </div>
+        </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {secondaryProjects.map((project) => (
-                <div
-                  key={project.id}
-                  className="rounded-xl bg-white dark:bg-surface-card border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 p-5 flex flex-col justify-between transition-all duration-200 group shadow-sm dark:shadow-none"
+        {/* Featured Projects: Borderless Alternating Editorial Spreads */}
+        {featuredProjects.length > 0 && (
+          <div className="divide-y divide-slate-200 dark:divide-white/[0.08] border-t border-slate-200 dark:border-white/[0.08] mb-20">
+            {featuredProjects.map((project, idx) => {
+              const isReversed = idx % 2 === 1;
+              const num = String(idx + 1).padStart(2, "0");
+              const isExpanded = Boolean(expandedFeatured[project.id]);
+              const activeIdx = selectedImages[project.id] ?? 0;
+              const hasMultiple = project.images && project.images.length > 1;
+              const currentSrc = hasMultiple
+                ? project.images[activeIdx] || project.images[0]
+                : project.image;
+
+              return (
+                <Reveal key={project.id} delay={idx * 60}>
+                <article
+                  className="py-12 md:py-16 first:pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center group"
                 >
-                  <div>
-                    {/* Thumbnail */}
-                    <div className="relative w-full h-36 bg-slate-100 dark:bg-slate-950 rounded-lg overflow-hidden border border-slate-200 dark:border-white/5 mb-4">
-                      <Image
-                        src={project.image}
-                        alt={project.name}
-                        fill
-                        className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  {/* Visual Showcase Column */}
+                  <div
+                    className={`lg:col-span-7 ${
+                      isReversed ? "lg:order-2" : "lg:order-1"
+                    }`}
+                  >
+                    <div className="relative rounded-2xl bg-gradient-to-br from-slate-100 via-slate-100/85 to-indigo-50/75 dark:from-[#121629] dark:via-[#0f1322] dark:to-[#0b0e1a] p-3.5 sm:p-5 md:p-6 border border-slate-200/80 dark:border-white/[0.07] transition-colors duration-300 group-hover:border-indigo-300/70 dark:group-hover:border-indigo-500/30 overflow-hidden">
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-canvas-dots opacity-80"
                       />
-                    </div>
+                      <div className="relative z-10 w-full aspect-[16/10] rounded-xl overflow-hidden bg-slate-200 dark:bg-[#090a0f] shadow-lg shadow-slate-900/5 dark:shadow-black/50">
+                        {hasMultiple ? (
+                          project.images.map((imgSrc, imgIdx) => {
+                            const isActive = activeIdx === imgIdx;
+                            return (
+                              <Image
+                                key={imgSrc}
+                                src={imgSrc}
+                                alt={`${project.name} preview ${imgIdx + 1}`}
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 56vw"
+                                className={`object-cover object-top transition-all duration-700 ease-out ${
+                                  isActive
+                                    ? "opacity-100 scale-100 z-10 group-hover:scale-[1.02]"
+                                    : "opacity-0 scale-[1.02] pointer-events-none z-0"
+                                }`}
+                                priority={idx === 0 && imgIdx === 0}
+                              />
+                            );
+                          })
+                        ) : (
+                          <Image
+                            src={currentSrc}
+                            alt={project.name}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 56vw"
+                            unoptimized={currentSrc?.endsWith(".gif")}
+                            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                            priority={idx === 0}
+                          />
+                        )}
+                      </div>
 
-                    <div className="flex items-center justify-between mb-1.5">
-                      <h4 className="font-semibold text-slate-900 dark:text-white text-base group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
-                        {project.name}
-                      </h4>
-                      <span className="text-[10px] font-mono text-slate-500">
+                      {/* Subtle caption & carousel controls below frame */}
+                      <div className="relative z-10 flex items-center justify-between gap-4 pt-3 px-1">
+                        <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">
+                          {project.role}
+                        </span>
+
+                        {hasMultiple ? (
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => stepImage(project, -1)}
+                              className="p-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-white/10 transition-colors"
+                              aria-label="Previous screenshot"
+                            >
+                              <FiChevronLeft size={13} />
+                            </button>
+                            <div className="flex items-center gap-1">
+                              {project.images.map((img, imgIdx) => (
+                                <button
+                                  key={img}
+                                  type="button"
+                                  onClick={() =>
+                                    setSelectedImages((prev) => ({
+                                      ...prev,
+                                      [project.id]: imgIdx,
+                                    }))
+                                  }
+                                  className="py-1 flex items-center"
+                                  aria-label={`Screenshot ${imgIdx + 1}`}
+                                >
+                                  <span
+                                    className={`h-1.5 rounded-full transition-all ${
+                                      activeIdx === imgIdx
+                                        ? "w-4 bg-indigo-600 dark:bg-indigo-400"
+                                        : "w-1.5 bg-slate-300 dark:bg-white/25 hover:bg-slate-400"
+                                    }`}
+                                  />
+                                </button>
+                              ))}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => stepImage(project, 1)}
+                              className="p-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-white/10 transition-colors"
+                              aria-label="Next screenshot"
+                            >
+                              <FiChevronRight size={13} />
+                            </button>
+                          </div>
+                        ) : (
+                          project.isOpenSource && (
+                            <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                              Open Source
+                            </span>
+                          )
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Editorial Prose Column */}
+                  <div
+                    className={`lg:col-span-5 flex flex-col ${
+                      isReversed ? "lg:order-1" : "lg:order-2"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 text-xs font-mono text-slate-400 dark:text-slate-500 mb-3">
+                      <span className="text-indigo-600 dark:text-indigo-400 font-semibold">
+                        {num}
+                      </span>
+                      <span>/</span>
+                      <span className="text-slate-600 dark:text-slate-400 uppercase tracking-wider text-[11px]">
                         {project.badge}
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4 line-clamp-3">
+                    <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
+                      {project.name}
+                    </h3>
+
+                    <p className="text-sm font-medium text-indigo-600 dark:text-indigo-300 mb-4">
+                      {project.tagline}
+                    </p>
+
+                    <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
                       {project.description}
                     </p>
-                  </div>
 
-                  <div>
-                    <div className="flex flex-wrap gap-1 mb-4">
-                      {project.tools.slice(0, 3).map((t) => (
-                        <span
-                          key={t}
-                          className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.03] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.05]"
-                        >
-                          {t}
+                    {/* Clean Dot-Separated Tech Stack */}
+                    <p className="text-xs font-mono text-slate-500 dark:text-slate-400 leading-relaxed mb-6">
+                      {project.tools.join(" · ")}
+                    </p>
+
+                    {/* Inline Expandable Engineering Notes */}
+                    <div className="mb-6">
+                      <button
+                        type="button"
+                        onClick={() => toggleFeaturedDetails(project.id)}
+                        aria-expanded={isExpanded}
+                        className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                      >
+                        <span>
+                          {isExpanded
+                            ? "Hide Engineering Notes"
+                            : "Engineering & Architecture Notes"}
                         </span>
-                      ))}
+                        <FiChevronDown
+                          size={14}
+                          className={`transition-transform duration-200 ${
+                            isExpanded ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+
+                      {isExpanded && (
+                        <div className="animate-accordion mt-4 space-y-3 pl-4 border-l-2 border-indigo-500/40">
+                          <div>
+                            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1">
+                              <FiAlertCircle size={12} />
+                              <span>The Problem</span>
+                            </div>
+                            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                              {project.problem}
+                            </p>
+                          </div>
+                          <div>
+                            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-cyan-700 dark:text-cyan-300 mb-1">
+                              <FiLayers size={12} />
+                              <span>Architecture</span>
+                            </div>
+                            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                              {project.architecture}
+                            </p>
+                          </div>
+                        </div>
+                      )}
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/[0.06]">
-                      <span className="text-[11px] text-slate-500 font-mono">
-                        {project.role}
-                      </span>
+                    {/* Direct Editorial Links */}
+                    <div className="flex flex-wrap items-center gap-5 pt-2">
                       {project.demo && (
                         <Link
                           href={project.demo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 flex items-center gap-1 transition-colors"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 border-b border-slate-900 dark:border-white hover:border-indigo-600 dark:hover:border-indigo-400 pb-0.5 transition-colors"
                         >
-                          <span>Demo</span>
-                          <FiExternalLink size={12} />
+                          <span>Visit Live Project</span>
+                          <FiArrowUpRight size={15} />
+                        </Link>
+                      )}
+                      {project.code && (
+                        <Link
+                          href={project.code}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+                        >
+                          <BsGithub size={15} />
+                          <span>Source Code</span>
                         </Link>
                       )}
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                </article>
+                </Reveal>
+              );
+            })}
           </div>
+        )}
+
+        {/* Secondary Projects: Interactive Studio Index List */}
+        {secondaryProjects.length > 0 && (
+          <Reveal>
+            <div className="flex items-end justify-between gap-4 mb-6">
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 font-semibold">
+                  ARCHIVE &amp; WEB APPLICATIONS
+                </p>
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1 tracking-tight">
+                  More shipped work
+                </h3>
+              </div>
+              <span className="text-xs font-mono text-slate-400 dark:text-slate-500">
+                Click any row for details
+              </span>
+            </div>
+
+            <div className="border-t border-b border-slate-200 dark:border-white/[0.08] divide-y divide-slate-200 dark:divide-white/[0.08]">
+              {secondaryProjects.map((project) => {
+                const isOpen = expandedArchiveId === project.id;
+
+                return (
+                  <div
+                    key={project.id}
+                    className={`transition-colors ${
+                      isOpen
+                        ? "bg-slate-50/90 dark:bg-white/[0.025]"
+                        : "hover:bg-slate-50/70 dark:hover:bg-white/[0.02]"
+                    }`}
+                  >
+                    {/* Main Row */}
+                    <div
+                      onClick={() =>
+                        setExpandedArchiveId(isOpen ? null : project.id)
+                      }
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setExpandedArchiveId(isOpen ? null : project.id);
+                        }
+                      }}
+                      aria-expanded={isOpen}
+                      className="py-4 sm:py-5 px-2 sm:px-4 grid grid-cols-12 gap-4 items-center cursor-pointer"
+                    >
+                      {/* Thumbnail + Name */}
+                      <div className="col-span-9 sm:col-span-5 flex items-center gap-4 min-w-0">
+                        <div className="relative w-16 h-11 sm:w-20 sm:h-12 flex-shrink-0 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-white/10">
+                          <Image
+                            src={project.image}
+                            alt={project.name}
+                            fill
+                            sizes="80px"
+                            className="object-cover object-top"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <h4 className="font-semibold text-slate-900 dark:text-white text-sm sm:text-base truncate">
+                            {project.name}
+                          </h4>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                            {project.tagline}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Role / Badge */}
+                      <div className="hidden md:block md:col-span-2">
+                        <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                          {project.badge}
+                        </span>
+                      </div>
+
+                      {/* Stack */}
+                      <div className="hidden sm:block sm:col-span-4 md:col-span-3">
+                        <p className="text-xs font-mono text-slate-500 dark:text-slate-400 truncate">
+                          {project.tools.slice(0, 3).join(" · ")}
+                        </p>
+                      </div>
+
+                      {/* Actions */}
+                      <div className="col-span-3 sm:col-span-3 md:col-span-2 flex items-center justify-end gap-3">
+                        {project.demo && (
+                          <Link
+                            href={project.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors"
+                          >
+                            <span className="hidden sm:inline">Live</span>
+                            <FiArrowUpRight size={14} />
+                          </Link>
+                        )}
+                        <FiChevronDown
+                          size={16}
+                          className={`text-slate-400 transition-transform duration-200 flex-shrink-0 ${
+                            isOpen ? "rotate-180 text-indigo-500" : ""
+                          }`}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Expanded Row Details */}
+                    {isOpen && (
+                      <div className="animate-accordion px-3 sm:px-6 pb-6 pt-2 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                        <div className="md:col-span-5">
+                          <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-white/10">
+                            <Image
+                              src={project.image}
+                              alt={project.name}
+                              fill
+                              sizes="(max-width: 768px) 100vw, 40vw"
+                              className="object-cover object-top"
+                            />
+                          </div>
+                        </div>
+                        <div className="md:col-span-7 space-y-4">
+                          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            {project.description}
+                          </p>
+                          <div className="p-3.5 rounded-xl bg-white dark:bg-surface-card border border-slate-200/80 dark:border-white/[0.06]">
+                            <span className="block text-[11px] font-mono uppercase tracking-wider text-cyan-700 dark:text-cyan-400 mb-1">
+                              Architecture
+                            </span>
+                            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                              {project.architecture}
+                            </p>
+                          </div>
+                          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                              {project.tools.join(" · ")}
+                            </p>
+                            {project.demo && (
+                              <Link
+                                href={project.demo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
+                              >
+                                <span>Open Demo</span>
+                                <FiArrowUpRight size={13} />
+                              </Link>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </Reveal>
         )}
       </div>
     </section>
