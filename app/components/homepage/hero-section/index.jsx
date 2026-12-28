@@ -201,7 +201,7 @@ export default function HeroSection() {
 
           <div className="flex items-center gap-4 flex-shrink-0">
             <span className="hidden lg:inline text-slate-400 dark:text-slate-500">
-              12.00°N, 8.59°E · KANO, NG
+              KANO, NG
             </span>
             {kanoTime && (
               <span className="text-slate-600 dark:text-slate-300 tabular-nums">
