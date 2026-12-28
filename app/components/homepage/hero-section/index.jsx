@@ -181,7 +181,7 @@ export default function HeroSection() {
       <AmbientBackground />
 
       <div className="relative z-10 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-        {/* Top Architectural Metadata Rail — single clean line on mobile */}
+        {/* Top Architectural Metadata Rail (single clean line on mobile) */}
         <div
           className="animate-hero-enter flex items-center justify-between gap-3 pb-4 sm:pb-5 mb-7 sm:mb-10 md:mb-12 border-b border-slate-200/90 dark:border-white/[0.08] text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400"
           style={{ animationDelay: "0ms" }}
@@ -340,7 +340,7 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Action Cluster — 2-col balanced grid on mobile, inline flex on sm+ */}
+            {/* Action Cluster: 2-col balanced grid on mobile, inline flex on sm+ */}
             <div className="space-y-5">
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
                 <Link
@@ -437,7 +437,7 @@ export default function HeroSection() {
                   <span className="truncate">{activeItem.meta}</span>
                 </div>
 
-                {/* Prev / Next Controls — especially handy on mobile touch */}
+                {/* Prev / Next Controls (handy on mobile touch) */}
                 <div className="flex items-center gap-1 flex-shrink-0">
                   <button
                     type="button"
@@ -507,7 +507,7 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Interactive Selector Strip — Horizontal snap pills on mobile, 4-col grid on sm+ */}
+            {/* Interactive Selector Strip: horizontal snap pills on mobile, 4-col grid on sm+ */}
             <div className="w-full max-w-full flex sm:grid sm:grid-cols-4 gap-2 mt-3 overflow-x-auto sm:overflow-visible no-scrollbar pb-1 sm:pb-0 snap-x snap-mandatory">
               {SHOWCASE_ITEMS.map((item, idx) => {
                 const isActive = idx === activeIndex;

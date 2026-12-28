@@ -19,7 +19,7 @@ export default function Footer() {
 
   return (
     <footer className="relative z-10 border-t border-slate-200 dark:border-white/[0.08] bg-slate-100/95 dark:bg-[#05060a] text-slate-600 dark:text-slate-400 overflow-hidden transition-colors">
-      {/* Subtle Cosmic Dust Texture — Desktop Only */}
+      {/* Subtle Cosmic Dust Texture (Desktop Only) */}
       <div
         aria-hidden="true"
         className="hidden md:block pointer-events-none absolute inset-0 opacity-35 dark:opacity-55"
@@ -30,7 +30,7 @@ export default function Footer() {
         }}
       />
 
-      {/* Full-Bleed Monumental Interactive Dot-Matrix Wordmark — Desktop Only */}
+      {/* Full-Bleed Monumental Interactive Dot-Matrix Wordmark (Desktop Only) */}
       <div className="hidden md:block relative w-full max-w-[1680px] mx-auto px-6 lg:px-10 pt-16">
         <Reveal className="mb-12">
           <DotMatrixWordmark text="LET'S BUILD" />
@@ -51,7 +51,7 @@ export default function Footer() {
             </span>
           </div>
 
-          {/* Neat 3x2 Nav Grid — no awkward wrapping */}
+          {/* Neat 3x2 Nav Grid (no awkward wrapping) */}
           <nav
             aria-label="Mobile footer navigation"
             className="grid grid-cols-3 gap-x-4 gap-y-2.5 text-xs font-mono"

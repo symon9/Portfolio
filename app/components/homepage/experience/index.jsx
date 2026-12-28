@@ -322,9 +322,9 @@ export default function Experience() {
                     <ul className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
                       {exp.descriptions.map((item, itemIdx) => (
                         <li key={itemIdx} className="flex items-start gap-2.5">
-                          <span className="text-slate-400 dark:text-slate-500 select-none">
-                            —
-                          </span>
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0 opacity-80 ${meta.bar}`}
+                          />
                           <span>{item}</span>
                         </li>
                       ))}
