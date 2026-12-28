@@ -3,7 +3,7 @@ export default function manifest() {
     name: "Simon Emmanuel - Software Engineer Portfolio",
     short_name: "Simon Emmanuel",
     description:
-      "Portfolio of Simon Emmanuel, Software Engineer specializing in full-stack web applications, AI-powered developer tools, and digital products.",
+      "Portfolio of Simon Emmanuel, Software Engineer specializing in full-stack web applications and digital products.",
     start_url: "/",
     display: "standalone",
     background_color: "#090a0f",

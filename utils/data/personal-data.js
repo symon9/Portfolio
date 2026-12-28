@@ -5,7 +5,7 @@ export const personalData = {
   eyebrow: "SOFTWARE ENGINEER · FULL-STACK & AI",
   headline: "I build software that solves real problems.",
   subheadline:
-    "I'm Simon Emmanuel, a software engineer building full-stack products, AI-powered developer tools, and thoughtful digital experiences from idea to production.",
+    "I'm Simon Emmanuel, a software engineer building full-stack products and thoughtful digital experiences from idea to production.",
   about: [
     "I'm a software engineer who enjoys turning complex ideas into useful, well-engineered products.",
     "My work spans frontend interfaces, backend systems, AI integrations, and developer tooling. I care about how software looks, how it works under the hood, and how well it solves the problem it was built for.",
